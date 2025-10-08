@@ -46,6 +46,34 @@ Search commits/PRs: mcp_octocode_githubSearchCommits(...) and mcp_octocode_githu
 Find packages: mcp_octocode_packageSearch(...) for dependency research
 Focus on real-world implementations, best practices, and community solutions
 
+**2.2.4 Exa Web Research** ⭐ **NEW**
+If Exa MCP tool is available and relevant:
+
+Use web_search(search_term="...", explanation="...") for comprehensive web research
+Focus on finding up-to-date information, best practices, and current trends
+
+**Best Practices for Exa Web Research:**
+- **Specific Queries**: Use precise, targeted search terms with relevant keywords
+- **Version-Specific Searches**: Include version numbers for technology-specific research
+- **Comparative Analysis**: Search for multiple approaches to compare solutions
+- **Current Trends**: Focus on recent developments and emerging patterns
+- **Documentation Research**: Look for official docs, API references, and guides
+
+**Research Categories:**
+1. **Best Practices**: Search for "best practices [technology] [feature]"
+2. **Implementation Patterns**: Search for "[technology] implementation examples"
+3. **Case Studies**: Search for "[technology] case studies production"
+4. **Common Issues**: Search for "[technology] common problems solutions"
+5. **Performance**: Search for "[technology] performance optimization"
+6. **Security**: Search for "[technology] security patterns"
+7. **Libraries/Tools**: Search for "best [technology] libraries [year]"
+
+**Integration with Existing Research:**
+- Cross-reference web findings with codebase patterns
+- Validate external recommendations against project requirements
+- Document discrepancies between best practices and current implementation
+- Identify opportunities for improvement based on current trends
+
 **Output:** 
 Comprehensive project task context analysis: taskcontext{task_name}.md
 Research.md: should be named RESEARCH{task_name}.md
@@ -60,6 +88,11 @@ Research.md: should be named RESEARCH{task_name}.md
 
 ### **3. External Research**
 - Archon RAG, DeepWiki, OctoCode findings
+- **Web Research Findings** (Exa results)
+  - Current best practices
+  - Industry trends
+  - Comparative analysis
+  - Documentation references
 
 ### **4. Code Examples & Patterns** ⭐ **CRITICAL**
 - **Working code snippets** (not pseudocode)
@@ -69,15 +102,19 @@ Research.md: should be named RESEARCH{task_name}.md
 - **Component patterns**
 - **API integration patterns**
 - **Testing patterns**
+- **Web Research Examples** (from Exa findings)
 
 ### **5. Technical Analysis**
 - Implementation approaches, pros/cons, performance, security
+- **Web Research Validation**: How external findings align with project needs
 
 ### **6. Integration Points**
 - Database changes, API endpoints, UI components, auth
+- **External Dependencies**: Libraries/tools identified through web research
 
 ### **7. Next Steps**
 - Implementation plan, success criteria
+- **Research Follow-up**: Additional web research needed
 
 ## 🎯 Research Quality Requirements
 
@@ -89,9 +126,18 @@ Research.md: should be named RESEARCH{task_name}.md
 - [ ] **Integration examples** - How components work together
 - [ ] **Testing patterns** - How to test the implementation
 
+**Web Research Requirements:**
+- [ ] **Current information** - Recent documentation and practices
+- [ ] **Multiple sources** - Cross-reference findings from different sources
+- [ ] **Practical examples** - Real-world implementations, not just theory
+- [ ] **Version-specific** - Information relevant to current tech stack versions
+- [ ] **Performance considerations** - Impact on system performance
+- [ ] **Security implications** - Security best practices and considerations
+
 **Minimum Requirements:**
 - [ ] **3+ code examples** per major approach
 - [ ] **Complete working examples** - Not just snippets
 - [ ] **Context explanation** - Why each pattern is used
 - [ ] **Comparison analysis** - Pros/cons of each approach
+- [ ] **Web research validation** - External sources supporting recommendations
 

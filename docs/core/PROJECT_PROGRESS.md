@@ -2,45 +2,46 @@
 
 ## 🎯 Current Status
 
-**Phase**: [Current Phase]
-**Status**: [In Progress/Completed/On Hold]
+**Phase**: Template stabilization
+**Status**: In Progress
 **Last Updated**: 2025-10-08
 
 ## 📋 Completed Milestones
 
-### [Milestone Name] - [Date]
-- [Task 1] - ✅ Completed
-- [Task 2] - ✅ Completed
-- [Task 3] - ✅ Completed
+### Core Integration - 2025-10-08
+- Next.js 15 project scaffold with Turbopack - ✅ Completed
+- Clerk authentication and middleware route protection - ✅ Completed
+- Convex schema (`users`, `paymentAttempts`) and indexing - ✅ Completed
+- Clerk webhook to Convex (`/clerk-users-webhook`) with Svix verification - ✅ Completed
+- Customizable Clerk PricingTable component - ✅ Completed
 
-### [Milestone Name] - [Date]
-- [Task 1] - ✅ Completed
-- [Task 2] - ✅ Completed
+### Dashboard & Gating - 2025-10-08
+- Protected `/dashboard` route - ✅ Completed
+- Subscription-only `/dashboard/payment-gated` - ✅ Completed
+- Theming with `next-themes` (dark/light) - ✅ Completed
 
 ## 🔄 In Progress
 
-### [Current Milestone] - [Target Date]
-- [Task 1] - 🔄 In Progress
-- [Task 2] - ⏳ Not Started
-- [Task 3] - ⏳ Not Started
+### Documentation Refresh - 2025-10-08
+- Core docs update (architecture, API, dev guide) - 🔄 In Progress
+- Verify environment variable coverage - 🔄 In Progress
 
 ## 📅 Upcoming Milestones
 
-### [Milestone Name] - [Target Date]
-- [Task 1]
-- [Task 2]
-- [Task 3]
+### Deployment Readiness - 2025-10-15
+- Vercel deployment configuration
+- Environment variables review on Vercel + Convex
+- Smoke tests of auth → dashboard → webhook
 
 ## 🚧 Blockers & Issues
 
-- [Blocker 1] - [Status]
-- [Blocker 2] - [Status]
+- None currently identified; ensure Clerk JWT template “convex” and webhook secret are configured to avoid 401/400 issues.
 
 ## 📊 Metrics
 
-- [Metric 1]: [Value]
-- [Metric 2]: [Value]
-- [Metric 3]: [Value]
+- Lint: `npm run lint` → Passing
+- Build: `npm run build` → Passing
+- Local dev: `npm run dev` + `npx convex dev` → Running
 
 ---
 

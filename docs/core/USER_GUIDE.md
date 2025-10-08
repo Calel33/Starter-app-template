@@ -2,87 +2,89 @@
 
 ## 🎯 Introduction
 
-[Brief introduction to the application and its purpose]
+Starter.diy is a SaaS starter that gives you authentication, subscriptions, and a real-time backend out of the box. Use it to launch production-quality apps rapidly with a modern UI.
 
 ## 🚀 Getting Started
 
 ### Account Setup
 
-1. [Step 1]
-2. [Step 2]
-3. [Step 3]
+1. Visit the app and click Sign Up
+2. Choose email/password or social provider (as configured in Clerk)
+3. Complete verification steps if prompted
 
 ### First Login
 
-[Instructions for first login]
+After sign-in, you’ll be redirected to `/dashboard`. If you are not subscribed, subscription-only pages will be gated until you purchase a plan.
 
 ## 📋 Main Features
 
-### Feature 1: [Feature Name]
+### Feature 1: Authentication & Protected Dashboard
 
-[Description of the feature]
-
-#### How to Use
-
-1. [Step 1]
-2. [Step 2]
-3. [Step 3]
-
-#### Tips & Tricks
-
-- [Tip 1]
-- [Tip 2]
-
-### Feature 2: [Feature Name]
-
-[Description of the feature]
+Secure access to `/dashboard(.*)` via Clerk.
 
 #### How to Use
 
-1. [Step 1]
-2. [Step 2]
-3. [Step 3]
+1. Click Sign In from the landing page
+2. Complete auth via Clerk UI
+3. Navigate to `/dashboard` (protected content)
 
 #### Tips & Tricks
 
-- [Tip 1]
-- [Tip 2]
+- If you see a 403 or redirect loop, verify your environment variables and Clerk JWT template.
+
+### Feature 2: Subscription-Gated Content
+
+Billing is powered by Clerk Billing; gated pages are under `/dashboard/payment-gated`.
+
+#### How to Use
+
+1. From the landing page, review plans in the pricing section
+2. Select a plan and complete checkout
+3. Return to `/dashboard/payment-gated` to access content
+
+#### Tips & Tricks
+
+- Payment status updates are near-real-time via Clerk webhooks → Convex.
+- If access doesn’t unlock, wait briefly or refresh; verify webhook configuration.
 
 ## 🔧 Settings & Configuration
 
 ### Profile Settings
 
-[Instructions for profile settings]
+- Manage your profile, sessions, and security through Clerk’s hosted UI components present in the app.
 
 ### Preferences
 
-[Instructions for preferences]
+- Toggle dark/light theme; the app respects system preference and can be switched via the UI (powered by `next-themes`).
 
 ## 🔍 Troubleshooting
 
 ### Common Issues
 
-#### Issue 1: [Issue Description]
+#### Issue 1: Sign-in redirects back to landing
 
-**Solution**: [Solution to the issue]
+**Solution**: Ensure Clerk env variables are set and the domain matches your Clerk configuration.
 
-#### Issue 2: [Issue Description]
+#### Issue 2: Can’t access `/dashboard` (403)
 
-**Solution**: [Solution to the issue]
+**Solution**: Confirm you’re signed in and that `middleware.ts` is running (correct Next.js matcher).
+
+#### Issue 3: Subscription not unlocking gated page
+
+**Solution**: Check that Clerk webhooks are configured and `CLERK_WEBHOOK_SECRET` is set in Convex.
 
 ## 📞 Support
 
-- [Support method 1]
-- [Support method 2]
-- [Support method 3]
+- Use the repository’s issue tracker to report problems and request features.
+- Include environment details and logs for faster resolution.
 
 ## ❓ FAQ
 
-**Q: [Question 1]**
-A: [Answer 1]
+**Q: Do I need a server for the backend?**  
+A: No. Convex provides the serverless backend and real-time database.
 
-**Q: [Question 2]**
-A: [Answer 2]
+**Q: How are payments handled?**  
+A: Clerk Billing manages subscription creation, billing cycles, and payment methods; the app receives updates via webhooks.
 
 ---
 

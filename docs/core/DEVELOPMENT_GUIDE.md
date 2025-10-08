@@ -4,87 +4,134 @@
 
 ### Prerequisites
 
-- [Prerequisite 1]
-- [Prerequisite 2]
-- [Prerequisite 3]
+- Node.js 18+
+- Clerk account (auth + billing)
+- Convex account
+- Vercel account (recommended for deployment)
 
 ### Installation
 
-1. [Step 1]
-2. [Step 2]
-3. [Step 3]
+1. Install dependencies
+   ```bash
+   npm install
+   ```
+2. Copy environment template
+   ```bash
+   cp .env.example .env.local
+   ```
+3. Initialize Convex (prompts and config)
+   ```bash
+   npx convex dev
+   ```
 
 ### Environment Setup
 
-1. [Environment setup step 1]
-2. [Environment setup step 2]
-3. [Environment setup step 3]
+1. Set Clerk keys in `.env.local`:
+   - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`
+   - `CLERK_SECRET_KEY`
+   - `NEXT_PUBLIC_CLERK_FRONTEND_API_URL` (from Clerk JWT template “convex”)
+   - Optional redirect URLs for sign-in/up fallbacks/force
+2. Configure Convex dashboard environment:
+   - `CLERK_WEBHOOK_SECRET` (from Clerk webhooks page)
+   - `NEXT_PUBLIC_CLERK_FRONTEND_API_URL`
+3. Create Clerk webhook endpoint:
+   - URL: `<your-app-origin>/clerk-users-webhook`
+   - Events: `user.created`, `user.updated`, `user.deleted`, `paymentAttempt.updated`
 
 ## 🏗️ Project Structure
 
 ```
-[Project structure diagram]
+app/
+  (landing)/         # Public landing, pricing
+  dashboard/         # Protected dashboard
+    payment-gated/   # Subscription-only content
+  layout.tsx
+  not-found.tsx
+components/
+  ui/                # shadcn/ui components
+  custom-clerk-pricing.tsx
+convex/
+  schema.ts
+  http.ts            # /clerk-users-webhook
+  users.ts
+  paymentAttempts.ts
+  paymentAttemptTypes.ts
+middleware.ts        # Clerk route protection
 ```
 
 ## 🔧 Development Workflow
 
-### 1. [Workflow Step 1]
+### 1. Run backends locally
+- Start Convex dev server:
+  ```bash
+  npx convex dev
+  ```
 
-[Description of step]
+### 2. Run Next.js app
+- Start the app with Turbopack:
+  ```bash
+  npm run dev
+  ```
 
-### 2. [Workflow Step 2]
-
-[Description of step]
-
-### 3. [Workflow Step 3]
-
-[Description of step]
+### 3. Implement and verify
+- Add UI in `app/` and `components/`
+- Add data logic in `convex/`
+- Verify auth on `/dashboard` and subscription gating on `/dashboard/payment-gated`
 
 ## 🧪 Testing
 
 ### Running Tests
 
 ```bash
-[Command to run tests]
+# No tests configured yet; add your preferred test runner.
 ```
 
 ### Test Structure
 
-[Description of test structure]
+- Recommended: unit tests for Convex functions, integration tests for webhook handling, and E2E tests for auth + gated routes.
 
 ## 📦 Building & Deployment
 
 ### Local Development
 
 ```bash
-[Command for local development]
+npm run dev
 ```
 
 ### Production Build
 
 ```bash
-[Command for production build]
+npm run build
+npm start
 ```
 
 ### Deployment
 
-[Deployment instructions]
+- Deploy to Vercel; set environment variables in Vercel dashboard.
+- Ensure Convex project is configured and webhook URL is reachable.
 
 ## 📋 Coding Standards
 
-- [Standard 1]
-- [Standard 2]
-- [Standard 3]
+- TypeScript-first; keep types strict and explicit
+- Lint with Next.js ESLint:
+  ```bash
+  npm run lint
+  ```
+- Keep secrets out of client code; use env variables properly
+- Match existing component patterns and Tailwind utility conventions
 
 ## 🔍 Debugging
 
-[Debugging tips and tools]
+- Next.js console/server logs during `npm run dev`
+- Convex function logs via Convex dashboard or terminal where `npx convex dev` runs
+- Verify webhook signature issues by checking 400 responses and Svix header presence
 
 ## 📚 Resources
 
-- [Resource 1]
-- [Resource 2]
-- [Resource 3]
+- Next.js: https://nextjs.org/docs
+- Clerk: https://clerk.com/docs
+- Convex: https://docs.convex.dev
+- Svix: https://docs.svix.com
 
 ---
 

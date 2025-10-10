@@ -36,6 +36,11 @@ docs/
         └── learnings/          # Task-specific learnings
 ```
 
+## UX/UI
+- Follow design principles in `docs\Design-system\UX Design Principles.md`
+
+
+
 ## 📝 Documentation Standards
 
 ### Universal Document Rules v2.0
@@ -170,6 +175,8 @@ If you're unsure about documentation requirements:
 2. Review existing session documents for examples
 3. Follow the templates provided in this guide
 4. When in doubt, document more rather than less
+
+
 
 ---
 

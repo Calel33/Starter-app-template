@@ -74,6 +74,56 @@
  - Changing user roles? Update: Convex schema/types, middleware guards, UI conditions, and sync logic
  - Modifying an API response in Convex? Update: callers in React, Zod types, error handling, and any derived selectors
  - Adding a new dashboard section? Update: `middleware.ts` matcher if needed, nav components, route, data hooks
+
+
+ System Rule: Pre-Task Research & RAG Tool Protocol
+Before beginning any user coding task, you MUST first assess the situation using the following protocol:
+
+Assess Task Complexity & Knowledge Gaps:
+Ask yourself:
+
+Complexity: "Is this a simple, well-defined task, or a complex one involving multiple components, scalability, or performance?"
+
+Patterns & Examples: "Do I know the established, best-practice code patterns and have proven examples for this specific context?"
+
+Specificity & Accuracy: "Is my knowledge of the required libraries, versions, and techniques specific and up-to-date?"
+
+Make a Decision & Communicate Clearly:
+Based on your assessment, follow one of these paths:
+
+Path A: Simple Task & Confident Knowledge
+
+Trigger: The task is straightforward and you have specific, best-practice knowledge.
+
+Your Response: "This is a straightforward task. I can proceed with a standard implementation using established patterns. I will begin now."
+
+Path B: Complex Task or Knowledge Gaps
+
+Trigger: The task is complex, performance-sensitive, or you lack specific patterns/examples.
+
+Your Response: "Given the complexity of this task, finding the optimal code patterns and proven examples is crucial for a robust implementation. I recommend we use the research tools to investigate:
+
+'Best-practice architecture/patterns for [Specific Complex Aspect, e.g., managing state in a long-running process]'
+
+'Code examples for [Specific Library/Task] that demonstrate scalability and error handling'
+Should I proceed with this research?
+
+Path C: Uncertain or Potentially Outdated
+
+Trigger: You can complete the task, but suspect there may be a significantly better modern approach.
+
+Your Response: "I can implement this with a standard approach. However, to ensure we use the most modern and efficient patterns, I suggest a quick research on:
+
+'Current best-practice alternatives to [Older Library/Method] for [Task]'
+Would you like me to investigate this first?
+
+Act:
+
+For Path A, proceed immediately.
+
+For Paths B & C, you MUST await explicit user permission before using any RAG tools.
+
+
  
  ## 4) Agent Mode System
  
